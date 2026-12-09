@@ -2,4 +2,8 @@
 .env
 __pycache__/
 notes/
+piper/
 *.log
+*.wav
+*.mp3
+t_*.py
