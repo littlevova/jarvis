@@ -829,7 +829,14 @@ def run_tray(brain: Brain, tts: bool) -> None:
     )
     icon = pystray.Icon("jarvis", tray_image(), "Джарвіс", menu)
 
-    thread = threading.Thread(target=run_voice, args=(brain, tts), daemon=True)
+    def worker() -> None:
+        try:
+            run_voice(brain, tts)
+        except Exception as exc:  # noqa: BLE001
+            log(f"Помилка голосового циклу: {exc}")
+            STATE.status = "помилка"
+
+    thread = threading.Thread(target=worker, daemon=True)
     thread.start()
     icon.run()
     STATE.stop.set()
