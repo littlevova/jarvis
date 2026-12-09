@@ -1,0 +1,5 @@
+sounddevice>=0.5
+numpy>=2.0
+pygame>=2.6
+edge-tts>=7.0
+google-genai>=3.8
